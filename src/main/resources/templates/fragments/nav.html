@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="nav" class="site-nav">
+    <div class="nav-inner">
+        <a class="nav-logo" href="/">BISIT BUSAN</a>
+        <div class="nav-links">
+            <a class="nav-link" th:classappend="${currentPage == 'places'} ? ' active'" href="/places">명소 &amp; 축제</a>
+            <a class="nav-link" th:classappend="${currentPage == 'recommend'} ? ' active'" href="/recommend">일단 추천</a>
+            <a class="nav-link" th:classappend="${currentPage == 'board'} ? ' active'" href="/board">게시판</a>
+
+            <!-- 로그인 상태 -->
+            <span class="nav-user" sec:authorize="isAuthenticated()">
+                <span class="nav-nickname"><span sec:authentication="principal.nickname">닉네임</span>님</span>
+                <form th:action="@{/logout}" method="post" style="display:inline;">
+                    <button type="submit" class="nav-link nav-logout">로그아웃</button>
+                </form>
+            </span>
+
+            <!-- 비로그인 상태 -->
+            <a class="nav-link nav-login" href="/login" sec:authorize="!isAuthenticated()">로그인</a>
+        </div>
+    </div>
+</nav>
+</body>
+</html>

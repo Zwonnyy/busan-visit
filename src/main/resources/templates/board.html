@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게시판 | Bisit Busan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<div th:replace="~{fragments/nav :: nav}"></div>
+
+<div class="page">
+    <main class="content">
+
+        <div class="board-top">
+            <div>
+                <h2 class="board-heading">게시판</h2>
+                <p class="board-sub">부산 여행 경험을 나눠보세요.</p>
+            </div>
+            <a class="board-write-btn" href="/board/write" sec:authorize="isAuthenticated()">✏️ 글쓰기</a>
+            <a class="board-write-btn board-write-btn--login" href="/login" sec:authorize="!isAuthenticated()">로그인 후 글쓰기</a>
+        </div>
+
+        <div class="board-wrap">
+            <table class="post-table">
+                <thead>
+                <tr>
+                    <th class="col-no">번호</th>
+                    <th class="col-title">제목</th>
+                    <th class="col-author">작성자</th>
+                    <th class="col-date">날짜</th>
+                    <th class="col-like">❤️</th>
+                    <th class="col-views">조회</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${posts.empty}">
+                    <td colspan="6" style="text-align:center;padding:40px;color:#aaa;">
+                        아직 게시글이 없어요. 첫 번째 글을 작성해보세요!
+                    </td>
+                </tr>
+                <tr th:each="post : ${posts}">
+                    <td class="col-no" th:text="${post.id}">1</td>
+                    <td class="col-title">
+                        <a th:href="@{/board/{id}(id=${post.id})}" th:text="${post.title}">제목</a>
+                        <span class="board-comment-badge"
+                              th:if="${commentCounts.get(post.id) > 0}"
+                              th:text="${'[' + commentCounts.get(post.id) + ']'}"></span>
+                    </td>
+                    <td class="col-author" th:text="${post.author}">작성자</td>
+                    <td class="col-date" th:text="${#temporals.format(post.createdAt, 'yyyy-MM-dd')}">날짜</td>
+                    <td class="col-like" th:text="${likeCounts.get(post.id)}">0</td>
+                    <td class="col-views" th:text="${post.views}">0</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <span>© 2023 Bisit Busan</span>
+        <a href="/">홈으로 이동</a>
+    </footer>
+</div>
+
+</body>
+</html>

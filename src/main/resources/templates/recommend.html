@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>일단 추천 | Bisit Busan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+<div th:replace="~{fragments/nav :: nav}"></div>
+
+<div class="page">
+    <main class="content">
+
+        <section class="page-hero">
+            <h2 class="page-hero__title">일단 추천</h2>
+            <p class="page-hero__sub">
+                부산 여행을 계획하는 분들을 위한 추천 코스입니다.
+                <span class="rec-refresh-hint">새로고침하면 다른 코스를 추천해드려요 🎲</span>
+            </p>
+        </section>
+
+        <div class="course-layout">
+
+            <!-- 코스 카드 목록 -->
+            <div class="course-list">
+                <article class="course-card" th:each="course, stat : ${courses}">
+                    <div class="course-card__day" th:classappend="'course-color-' + ${stat.index}">
+                        <span class="course-badge" th:text="${stat.index + 1}">1</span>
+                        <span th:text="${course.title}">코스 제목</span>
+                    </div>
+                    <div class="course-card__body">
+                        <p class="course-card__desc" th:text="${course.description}">설명</p>
+                        <ol class="course-places">
+                            <li th:each="p : ${course.places}">
+                                <span class="course-place-dot" th:classappend="'dot-color-' + ${stat.index}"></span>
+                                <span th:text="${p.placeName}">장소명</span>
+                            </li>
+                        </ol>
+                    </div>
+                </article>
+            </div>
+
+            <!-- 지도 패널 -->
+            <aside class="course-map-panel">
+                <div class="course-map-head">
+                    <span>📍</span>
+                    <strong>추천 경로 지도</strong>
+                </div>
+                <div id="courseMap" style="width:100%;height:420px;border-radius:12px;"></div>
+
+                <!-- 범례 -->
+                <div class="course-legend">
+                    <div class="legend-item" th:each="course, stat : ${courses}">
+                        <span class="legend-dot" th:classappend="'legend-color-' + ${stat.index}"></span>
+                        <span th:text="${course.title}">코스명</span>
+                    </div>
+                    <div class="legend-tip">새로고침할 때마다 8개 코스 중 3개를 랜덤 추천합니다.</div>
+                </div>
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <span>© 2023 Bisit Busan</span>
+        <a href="/">홈으로 이동</a>
+    </footer>
+</div>
+
+<script th:inline="javascript">
+/*<![CDATA[*/
+const courses = /*[[${courses}]]*/ [];
+/*]]>*/
+
+const COLORS = ['#2563a8', '#e07b00', '#16a34a'];
+
+const map = L.map('courseMap').setView([35.1, 129.05], 12);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors'
+}).addTo(map);
+
+courses.forEach((course, ci) => {
+    const color = COLORS[ci] || '#888';
+    const latlngs = [];
+
+    (course.places || []).forEach((p, pi) => {
+        if (p.lat == null || p.lng == null) return;
+        const ll = [p.lat, p.lng];
+        latlngs.push(ll);
+
+        const icon = L.divIcon({
+            className: '',
+            html: `<div style="
+                background:${color};
+                color:#fff;
+                border-radius:50%;
+                width:28px;height:28px;
+                display:flex;align-items:center;justify-content:center;
+                font-size:12px;font-weight:700;
+                border:2px solid #fff;
+                box-shadow:0 2px 6px rgba(0,0,0,.35);
+            ">${pi + 1}</div>`,
+            iconSize: [28, 28],
+            iconAnchor: [14, 14]
+        });
+
+        L.marker(ll, { icon })
+            .addTo(map)
+            .bindPopup(`<b style="color:${color}">[코스 ${ci + 1}]</b><br>${p.placeName}`);
+    });
+
+    if (latlngs.length > 1) {
+        L.polyline(latlngs, { color, weight: 3, opacity: 0.7, dashArray: '6,4' }).addTo(map);
+    }
+});
+</script>
+
+</body>
+</html>

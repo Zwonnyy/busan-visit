@@ -1,0 +1,37 @@
+<svg width="960" height="640" viewBox="0 0 960 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="640" rx="28" fill="#F8F1E7"/>
+  <rect y="0" width="960" height="292" fill="url(#sky)"/>
+  <circle cx="164" cy="98" r="40" fill="#F5C75D"/>
+  <path d="M44 404L102 358L156 394L206 338L268 384L320 330L378 374L430 322L488 360L546 310L602 358L658 320L716 374L770 330L826 378L918 328V640H44V404Z" fill="#8FA781" fill-opacity="0.52"/>
+  <path d="M0 520C94 472 186 478 280 494C388 513 462 556 568 550C675 544 758 496 860 506C912 511 939 520 960 525V640H0V520Z" fill="#1B7A72" fill-opacity="0.18"/>
+  <g>
+    <rect x="64" y="334" width="64" height="64" rx="8" fill="#4F86C6"/>
+    <rect x="132" y="302" width="72" height="96" rx="8" fill="#C96B4B"/>
+    <rect x="206" y="340" width="62" height="58" rx="8" fill="#5C87A0"/>
+    <rect x="268" y="286" width="72" height="112" rx="8" fill="#D98F43"/>
+    <rect x="342" y="332" width="64" height="66" rx="8" fill="#88B69A"/>
+    <rect x="408" y="272" width="78" height="126" rx="8" fill="#4B79A1"/>
+    <rect x="484" y="318" width="64" height="80" rx="8" fill="#F1C66A"/>
+    <rect x="548" y="286" width="80" height="112" rx="8" fill="#7A98B3"/>
+    <rect x="628" y="330" width="58" height="68" rx="8" fill="#D9CDBD"/>
+    <rect x="686" y="294" width="72" height="104" rx="8" fill="#8CB3C5"/>
+    <rect x="758" y="338" width="56" height="60" rx="8" fill="#C96B4B"/>
+    <rect x="818" y="300" width="72" height="98" rx="8" fill="#4F86C6"/>
+  </g>
+  <g opacity="0.85">
+    <rect x="82" y="418" width="80" height="72" rx="8" fill="#E6B9A7"/>
+    <rect x="176" y="390" width="92" height="100" rx="8" fill="#F3D0A4"/>
+    <rect x="282" y="430" width="74" height="60" rx="8" fill="#92B5A5"/>
+    <rect x="370" y="398" width="84" height="92" rx="8" fill="#D9CDBD"/>
+    <rect x="468" y="430" width="90" height="60" rx="8" fill="#A4C4D8"/>
+    <rect x="574" y="394" width="88" height="96" rx="8" fill="#F1C66A"/>
+    <rect x="678" y="432" width="76" height="58" rx="8" fill="#88B69A"/>
+    <rect x="768" y="400" width="92" height="90" rx="8" fill="#E6B9A7"/>
+  </g>
+  <defs>
+    <linearGradient id="sky" x1="480" y1="0" x2="480" y2="292" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D8EEF9"/>
+      <stop offset="1" stop-color="#F8F1E7"/>
+    </linearGradient>
+  </defs>
+</svg>

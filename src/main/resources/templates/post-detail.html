@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${post != null ? post.title + ' | 게시판' : '게시글 | Bisit Busan'}">게시글</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<div th:replace="~{fragments/nav :: nav}"></div>
+
+<div class="page">
+    <main class="content" th:if="${post != null}">
+        <div class="post-detail-wrap">
+
+            <!-- 헤더 -->
+            <div class="post-detail-header">
+                <h1 class="post-detail-title" th:text="${post.title}">제목</h1>
+                <div class="post-detail-meta">
+                    <span class="post-meta-author" th:text="${post.author}">작성자</span>
+                    <span class="post-meta-sep">·</span>
+                    <span class="post-meta-date" th:text="${#temporals.format(post.createdAt, 'yyyy년 MM월 dd일')}">날짜</span>
+                    <span class="post-meta-sep">·</span>
+                    <span class="post-meta-views">조회 <span th:text="${post.views}">0</span></span>
+                    <span class="post-meta-sep">·</span>
+                    <span class="post-meta-like">❤️ <span th:text="${likeCount}">0</span></span>
+                    <span class="post-meta-sep">·</span>
+                    <span class="post-meta-comment">💬 <span th:text="${comments.size()}">0</span></span>
+                </div>
+            </div>
+
+            <!-- 본문 -->
+            <div class="post-detail-body" th:text="${post.content}">내용</div>
+
+            <!-- 좋아요 버튼 -->
+            <div class="post-like-section">
+                <!-- 로그인 상태: 토글 가능 -->
+                <form th:action="@{/board/{id}/like(id=${post.id})}" method="post"
+                      sec:authorize="isAuthenticated()" style="display:inline;">
+                    <button type="submit" class="like-btn" th:classappend="${hasLiked} ? ' liked'">
+                        <span th:text="${hasLiked} ? '❤️' : '🤍'">🤍</span>
+                        <span th:text="${hasLiked} ? '좋아요 취소' : '좋아요'">좋아요</span>
+                        <span class="like-count" th:text="${likeCount}">0</span>
+                    </button>
+                </form>
+                <!-- 비로그인: 카운트만 표시 -->
+                <div class="like-readonly" sec:authorize="!isAuthenticated()">
+                    ❤️ <span th:text="${likeCount}">0</span>
+                </div>
+            </div>
+
+            <!-- 목록 버튼 -->
+            <div class="post-detail-footer">
+                <a class="post-back-btn" href="/board">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="15 18 9 12 15 6"/>
+                    </svg>
+                    목록으로
+                </a>
+            </div>
+
+        </div>
+
+        <!-- 댓글 섹션 -->
+        <div class="comment-section" id="comments">
+            <h3 class="comment-section-title">
+                댓글
+                <span class="comment-count" th:text="${comments.size()}">0</span>
+            </h3>
+
+            <!-- 댓글 쓰기 폼 (로그인 시) -->
+            <div class="comment-form-wrap" sec:authorize="isAuthenticated()">
+                <form th:action="@{/board/{id}/comment(id=${post.id})}" method="post" class="comment-form">
+                    <div class="comment-form-user" sec:authentication="principal.nickname">닉네임</div>
+                    <textarea name="content" class="comment-textarea"
+                              placeholder="댓글을 입력하세요..." required></textarea>
+                    <div class="comment-form-actions">
+                        <button type="submit" class="comment-submit-btn">등록</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 비로그인 유도 -->
+            <div class="comment-login-prompt" sec:authorize="!isAuthenticated()">
+                <a href="/login">로그인</a>하시면 댓글을 작성할 수 있어요.
+            </div>
+
+            <!-- 댓글 목록 -->
+            <div class="comment-list">
+                <div class="comment-empty" th:if="${comments.empty}">
+                    아직 댓글이 없어요. 첫 댓글을 남겨보세요!
+                </div>
+                <div class="comment-item" th:each="comment : ${comments}">
+                    <div class="comment-item-header">
+                        <span class="comment-nickname" th:text="${comment.user.nickname}">닉네임</span>
+                        <span class="comment-date"
+                              th:text="${#temporals.format(comment.createdAt, 'yyyy.MM.dd HH:mm')}">날짜</span>
+                    </div>
+                    <p class="comment-content" th:text="${comment.content}">내용</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <main class="content" th:unless="${post != null}">
+        <div class="post-detail-wrap">
+            <p style="padding:40px 0;text-align:center;color:#888;">게시글을 찾을 수 없습니다.</p>
+            <div class="post-detail-footer">
+                <a class="post-back-btn" href="/board">목록으로</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <span>© 2023 Bisit Busan</span>
+        <a href="/board">게시판으로</a>
+    </footer>
+</div>
+
+</body>
+</html>

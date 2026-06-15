@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${festival != null ? festival.name + ' | Bisit Busan' : '축제 상세 | Bisit Busan'}">축제 상세</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+<div th:replace="~{fragments/nav :: nav}"></div>
+
+<div class="page">
+    <main class="content" th:if="${festival != null}">
+
+        <div class="detail-breadcrumb">
+            <a href="/places">명소 &amp; 축제</a>
+            <span class="breadcrumb-sep">›</span>
+            <span th:text="${festival.name}">축제명</span>
+        </div>
+
+        <div class="detail-layout">
+            <!-- 좌측: 축제 정보 -->
+            <div class="detail-main">
+                <div class="festival-detail-banner">
+                    <div class="festival-detail-period" th:text="${festival.period}">기간</div>
+                    <div class="festival-detail-icon">🎉</div>
+                </div>
+                <div class="detail-info">
+                    <div class="detail-meta">
+                        <span class="detail-badge detail-badge--festival">축제</span>
+                        <span class="detail-district">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                                <circle cx="12" cy="9" r="2.5"/>
+                            </svg>
+                            <span th:text="${festival.location}">위치</span>
+                        </span>
+                    </div>
+                    <h1 class="detail-name" th:text="${festival.name}">축제명</h1>
+                    <p class="detail-summary" th:text="${festival.summary}">설명</p>
+                    <div class="festival-detail-info-grid">
+                        <div class="festival-info-item">
+                            <span class="festival-info-label">📅 기간</span>
+                            <span th:text="${festival.period}">기간</span>
+                        </div>
+                        <div class="festival-info-item">
+                            <span class="festival-info-label">📍 장소</span>
+                            <span th:text="${festival.location}">장소</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 우측: 지도 -->
+            <div class="detail-map-panel">
+                <div class="detail-map-head">📍 행사 장소</div>
+                <div id="festivalMap" style="width:100%;height:300px;border-radius:12px;"></div>
+                <div class="detail-map-addr">
+                    <strong>위치</strong>
+                    <span th:text="${festival.location}">부산광역시</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 리뷰 섹션 -->
+        <section class="review-section">
+            <h3 class="review-section-title">
+                리뷰
+                <span class="review-count" th:text="${reviews.size()}">0</span>
+            </h3>
+
+            <!-- 리뷰 작성 폼 (로그인 시) -->
+            <div class="review-form-wrap" sec:authorize="isAuthenticated()">
+                <form th:action="@{/reviews/festival/{id}(id=${festival.id})}" method="post" class="review-form">
+                    <div class="review-form-top">
+                        <span class="review-form-user"><span sec:authentication="principal.nickname">닉네임</span>님의 리뷰</span>
+                        <select name="rating" class="review-rating-select">
+                            <option value="5">★★★★★ 5점</option>
+                            <option value="4">★★★★☆ 4점</option>
+                            <option value="3">★★★☆☆ 3점</option>
+                            <option value="2">★★☆☆☆ 2점</option>
+                            <option value="1">★☆☆☆☆ 1점</option>
+                        </select>
+                    </div>
+                    <textarea name="content" class="review-textarea" placeholder="축제 방문 후기를 남겨주세요..." required></textarea>
+                    <button type="submit" class="review-submit-btn">리뷰 등록</button>
+                </form>
+            </div>
+
+            <!-- 로그인 유도 (비로그인 시) -->
+            <div class="review-login-prompt" sec:authorize="!isAuthenticated()">
+                <a href="/login">로그인</a>하시면 리뷰를 작성할 수 있어요.
+            </div>
+
+            <!-- 리뷰 목록 -->
+            <div class="review-list">
+                <div class="review-empty" th:if="${reviews.empty}">아직 리뷰가 없어요. 첫 번째 리뷰를 작성해보세요!</div>
+                <div class="review-item" th:each="review : ${reviews}">
+                    <div class="review-item-header">
+                        <span class="review-nickname" th:text="${review.user.nickname}">닉네임</span>
+                        <span class="review-stars">
+                            <span th:each="i : ${#numbers.sequence(1, 5)}"
+                                  th:text="${i <= review.rating ? '★' : '☆'}"
+                                  th:classappend="${i <= review.rating ? ' star-filled' : ' star-empty'}">★</span>
+                        </span>
+                        <span class="review-date" th:text="${#temporals.format(review.createdAt, 'yyyy.MM.dd')}">날짜</span>
+                    </div>
+                    <p class="review-content" th:text="${review.content}">리뷰 내용</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 다른 축제 -->
+        <section class="related-section">
+            <h3 class="related-title">다른 축제도 확인해보세요</h3>
+            <div class="festival-grid">
+                <article class="festival-card" th:each="rel : ${relatedFestivals}">
+                    <a th:href="@{/festivals/{id}(id=${rel.id})}" style="text-decoration:none;color:inherit;display:block;">
+                        <div class="festival-card__period" th:text="${rel.period}">기간</div>
+                        <div class="festival-card__body">
+                            <strong th:text="${rel.name}">축제명</strong>
+                            <p th:text="${rel.summary}">설명</p>
+                            <span class="festival-card__loc">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                                    <circle cx="12" cy="9" r="2.5"/>
+                                </svg>
+                                <span th:text="${rel.location}">장소</span>
+                            </span>
+                        </div>
+                    </a>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <span>© 2023 Bisit Busan</span>
+        <a href="/places">명소 &amp; 축제 목록으로</a>
+    </footer>
+</div>
+
+<script th:if="${festival != null}" th:inline="javascript">
+/*<![CDATA[*/
+const lat = /*[[${festival.lat}]]*/ 35.1;
+const lng = /*[[${festival.lng}]]*/ 129.05;
+const name = /*[[${festival.name}]]*/ '';
+
+const map = L.map('festivalMap').setView([lat || 35.1, lng || 129.05], 15);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors'
+}).addTo(map);
+
+if (lat && lng) {
+    const icon = L.divIcon({
+        className: '',
+        html: `<div style="background:#e07b00;color:#fff;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4);">🎉</div>`,
+        iconSize: [32, 32], iconAnchor: [16, 16]
+    });
+    L.marker([lat, lng], { icon }).addTo(map).bindPopup(name).openPopup();
+}
+/*]]>*/
+</script>
+
+</body>
+</html>

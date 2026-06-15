@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bisit Busan | 부산 관광</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<div th:replace="~{fragments/nav :: nav}"></div>
+
+<!-- 히어로 배너 -->
+<section class="hero">
+    <div class="hero-inner">
+        <p class="hero-sub">부산에 오신 걸 환영합니다</p>
+        <h1 class="hero-title">바다와 사람이 만나는 곳<br><span>부산</span>을 여행하세요</h1>
+        <div class="hero-actions">
+            <a class="hero-btn hero-btn--primary" href="/places">명소 & 축제 보기</a>
+            <a class="hero-btn hero-btn--outline" href="/recommend">여행 코스 추천</a>
+        </div>
+    </div>
+    <div class="hero-shape" aria-hidden="true"></div>
+</section>
+
+<div class="page">
+
+    <!-- TOP6 -->
+    <section class="home-section">
+        <div class="home-section__head">
+            <h2>인기 여행지 TOP 6</h2>
+            <a class="home-section__more" href="/places">전체보기 →</a>
+        </div>
+        <div class="spot-grid">
+            <article class="spot-card" th:each="spot : ${featuredSpots}">
+                <a th:href="@{/places/{id}(id=${spot.id})}">
+                    <div class="spot-img-wrap">
+                        <img th:src="${spot.image}" th:alt="${spot.name}">
+                    </div>
+                    <div class="spot-caption">
+                        <strong th:text="${spot.name}">명소명</strong>
+                        <span class="spot-district" th:text="${spot.district}">해운대구</span>
+                        <p th:text="${spot.summary}">설명</p>
+                    </div>
+                </a>
+            </article>
+        </div>
+    </section>
+
+    <!-- 축제 -->
+    <section class="home-section">
+        <div class="home-section__head">
+            <h2>이달의 축제</h2>
+            <a class="home-section__more" href="/places">전체보기 →</a>
+        </div>
+        <div class="festival-grid">
+            <article class="festival-card" th:each="fest : ${festivals}">
+                <div class="festival-card__period" th:text="${fest.period}">10월</div>
+                <div class="festival-card__body">
+                    <strong th:text="${fest.name}">축제명</strong>
+                    <p th:text="${fest.summary}">설명</p>
+                    <span class="festival-card__loc">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                            <circle cx="12" cy="9" r="2.5"/>
+                        </svg>
+                        <span th:text="${fest.location}">광안리</span>
+                    </span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- 빠른 이동 -->
+    <section class="home-section quick-links-section">
+        <div class="quick-links">
+            <a class="quick-link" href="/places">
+                <div class="quick-link__icon">🗺</div>
+                <strong>명소 & 축제</strong>
+                <p>부산 인기 명소와<br>다채로운 축제 정보</p>
+            </a>
+            <a class="quick-link" href="/recommend">
+                <div class="quick-link__icon">✈️</div>
+                <strong>일단 추천</strong>
+                <p>1박 2일부터 3박 4일까지<br>맞춤 여행 코스 추천</p>
+            </a>
+            <a class="quick-link" href="/board">
+                <div class="quick-link__icon">💬</div>
+                <strong>여행자 게시판</strong>
+                <p>여행 후기와 질문을<br>자유롭게 나눠보세요</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- 최신 게시글 -->
+    <section class="home-section">
+        <div class="home-section__head">
+            <h2>최신 여행 이야기</h2>
+            <a class="home-section__more" href="/board">게시판 가기 →</a>
+        </div>
+        <div class="recent-posts">
+            <a class="recent-post" th:each="post : ${recentPosts}" th:href="@{/board/{id}(id=${post.id})}">
+                <span class="recent-post__title" th:text="${post.title}">제목</span>
+                <span class="recent-post__meta">
+                    <span th:text="${post.author}">작성자</span>
+                    <span class="recent-post__sep">·</span>
+                    <span th:text="${#temporals.format(post.createdAt, 'MM.dd')}">12.10</span>
+                    <span class="recent-post__views">조회 <span th:text="${post.views}">0</span></span>
+                </span>
+            </a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <span>© 2023 Bisit Busan</span>
+        <a href="/places">명소 보러가기</a>
+    </footer>
+</div>
+
+</body>
+
+
+</html>

@@ -1,0 +1,39 @@
+<svg width="960" height="640" viewBox="0 0 960 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="640" rx="28" fill="#EAF0F8"/>
+  <rect y="0" width="960" height="264" fill="url(#sky)"/>
+  <circle cx="790" cy="118" r="48" fill="#F3C65D"/>
+  <rect x="0" y="420" width="960" height="220" fill="url(#sea)"/>
+  <path d="M0 408C120 386 205 388 308 403C416 419 512 456 616 452C734 448 820 400 960 413V640H0V408Z" fill="#0E4F74" fill-opacity="0.2"/>
+  <path d="M0 452C126 436 228 439 332 449C443 460 527 491 639 487C745 484 830 445 960 456V640H0V452Z" fill="#1B7A72" fill-opacity="0.18"/>
+  <g>
+    <rect x="104" y="202" width="54" height="172" rx="8" fill="#385E85"/>
+    <rect x="166" y="160" width="70" height="214" rx="8" fill="#2D6D94"/>
+    <rect x="248" y="128" width="58" height="246" rx="8" fill="#56798E"/>
+    <rect x="314" y="188" width="46" height="186" rx="8" fill="#4B79A1"/>
+    <rect x="370" y="142" width="78" height="232" rx="8" fill="#214F74"/>
+    <rect x="460" y="184" width="58" height="190" rx="8" fill="#6E9FBE"/>
+    <rect x="528" y="150" width="66" height="224" rx="8" fill="#2E6A8A"/>
+    <rect x="604" y="196" width="52" height="178" rx="8" fill="#57788A"/>
+    <rect x="666" y="132" width="84" height="242" rx="8" fill="#386D93"/>
+    <rect x="760" y="174" width="54" height="200" rx="8" fill="#4F86C6"/>
+  </g>
+  <path d="M72 520L900 520" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M142 552L220 552" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round"/>
+  <path d="M308 548L382 548" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round"/>
+  <path d="M644 546L730 546" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="138" cy="540" r="10" fill="#F5C75D"/>
+  <circle cx="296" cy="532" r="10" fill="#F5C75D"/>
+  <circle cx="488" cy="540" r="10" fill="#F5C75D"/>
+  <circle cx="690" cy="532" r="10" fill="#F5C75D"/>
+  <circle cx="836" cy="542" r="10" fill="#F5C75D"/>
+  <defs>
+    <linearGradient id="sky" x1="480" y1="0" x2="480" y2="264" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7E9D6"/>
+      <stop offset="1" stop-color="#D8EEF9"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="480" y1="420" x2="480" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1F5F8B"/>
+      <stop offset="1" stop-color="#123C59"/>
+    </linearGradient>
+  </defs>
+</svg>
